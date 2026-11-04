@@ -7,6 +7,7 @@
 use chebrium::app::{self, App, Config, Host};
 use chebrium::draw::Align;
 use chebrium::ui::Ui;
+use chebrium::widgets::fit;
 use memrium_de::fsops::{self, human_size, ConvertOptions, CONVERT_TO};
 use std::path::{Path, PathBuf};
 use std::sync::{
@@ -80,17 +81,6 @@ fn chip(ui: &mut Ui<'_>, x: f32, y: f32, text: &str) -> f32 {
 fn heading(ui: &mut Ui<'_>, x: f32, y: f32, text: &str) {
     let ink = ui.ink;
     ui.text(x, y, text, 11.5, true, ink, 0.50, Align::Left);
-}
-
-fn fit(ui: &mut Ui<'_>, text: &str, size: f32, bold: bool, max: f32) -> String {
-    if ui.measure_raw(text, size, bold) <= max {
-        return text.to_string();
-    }
-    let mut s = text.to_string();
-    while !s.is_empty() && ui.measure_raw(&format!("{s}…"), size, bold) > max {
-        s.pop();
-    }
-    format!("{s}…")
 }
 
 fn size_of(p: &Path) -> u64 {
