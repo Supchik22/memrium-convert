@@ -1,6 +1,6 @@
 //! Memrium Converter: turn pictures into another format, with the settings the quick "Convert to" of the file manager leaves
 //! out (quality, size, what a see-through picture is put over, where the result goes). The work is
-//! `memrium_de::fsops::convert_image_with`, on a thread of its own.
+//! `memrium_core::fsops::convert_image_with`, on a thread of its own.
 //!
 //!   memrium_convert <pictures...>
 
@@ -8,7 +8,7 @@ use chebrium::app::{self, App, Config, Host};
 use chebrium::draw::Align;
 use chebrium::ui::Ui;
 use chebrium::widgets::fit;
-use memrium_de::fsops::{self, human_size, ConvertOptions, CONVERT_TO};
+use memrium_core::fsops::{self, human_size, ConvertOptions, CONVERT_TO};
 use std::path::{Path, PathBuf};
 use std::sync::{
     atomic::{AtomicBool, Ordering},
