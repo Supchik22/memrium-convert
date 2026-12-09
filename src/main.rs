@@ -237,7 +237,7 @@ impl App for ConvertApp {
         let mut x = PAD + 62.0;
         x += chip(ui, x, 46.0, &format!("{n} picture{}", if n == 1 { "" } else { "s" }));
         chip(ui, x, 46.0, &human_size(total));
-        ui.fill([0.0, HEAD_H - 1.0, w, 1.0], 0.0, ink, 0.09);
+        chebrium::widgets::hline(ui, [0.0, HEAD_H - 1.0, w, 1.0]);
 
         // ---- the format: a card each, with a word about it
         let mut y = HEAD_H + 22.0;
@@ -293,7 +293,7 @@ impl App for ConvertApp {
             let ry = area[1] + 4.0 + i as f32 * row_h;
             let right = area[0] + area[2] - 16.0;
             if i > 0 {
-                ui.fill([area[0] + 16.0, ry, area[2] - 32.0, 1.0], 0.0, ink, 0.07);
+                chebrium::widgets::hline(ui, [area[0] + 16.0, ry, area[2] - 32.0, 1.0]);
             }
             let label_y = ry + row_h / 2.0 + 4.5;
             match *kind {
@@ -335,7 +335,7 @@ impl App for ConvertApp {
         // ---- the bottom: where they go, how it is going, and the button
         let bar = [0.0, h - BAR_H, w, BAR_H];
         ui.fill(bar, 0.0, card_color(ui.dark), 1.0);
-        ui.fill([0.0, bar[1], w, 1.0], 0.0, ink, 0.09);
+        chebrium::widgets::hline(ui, [0.0, bar[1], w, 1.0]);
         if let Some(job) = &self.job {
             let frac = (job.done as f32 / job.total.max(1) as f32).clamp(0.0, 1.0);
             let track = [PAD, bar[1] + 24.0, w - 2.0 * PAD - 120.0, 8.0];
